@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Brain, Explained — Adolescent Neuroscience Group</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --warm-rose: #FDA4AF;
+            --calm-blue: #93C5FD;
+            --sage: #87A878;
+            --amber: #FCD34D;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --warm-gray: #6B6B6B;
+            --pearl: #F8FAFC;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #93C5FD 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --gradient-earth: linear-gradient(135deg, #87A878 0%, #7BA7BC 100%);
+            --gradient-fire: linear-gradient(135deg, #FCD34D 0%, #F97316 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .bg-shape {
+            position: fixed; border-radius: 50%;
+            filter: blur(80px); opacity: 0.2;
+            pointer-events: none; z-index: 0;
+        }
+        .bg-1 { width: 380px; height: 380px; background: var(--calm-blue); top: -130px; right: -100px; animation: float 26s infinite ease-in-out; }
+        .bg-2 { width: 420px; height: 420px; background: var(--primary-teal); bottom: -160px; left: -160px; animation: float 22s infinite ease-in-out; animation-delay: -7s; }
+        .bg-3 { width: 260px; height: 260px; background: var(--soft-purple); top: 40%; right: 5%; animation: float 18s infinite ease-in-out; animation-delay: -13s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0,0) scale(1); }
+            33% { transform: translate(25px,-25px) scale(1.08); }
+            66% { transform: translate(-18px,18px) scale(0.93); }
+        }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes slideUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes pop { 0% { transform:scale(0.8); opacity:0; } 60% { transform:scale(1.05); } 100% { transform:scale(1); opacity:1; } }
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(94,234,212,0.3); }
+            50% { box-shadow: 0 0 40px rgba(94,234,212,0.6); }
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem; position: relative; z-index: 1; }
+
+        .header { text-align: center; margin-bottom: 2.5rem; animation: fadeIn 0.8s ease both; }
+        .header-eyebrow {
+            display: inline-block; background: rgba(94,234,212,0.15); color: var(--deep-teal);
+            font-size: 0.85rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+            padding: 0.4rem 1.2rem; border-radius: 50px; margin-bottom: 1rem;
+            border: 1px solid rgba(94,234,212,0.3);
+        }
+        h1 {
+            font-size: 2.6rem; font-weight: 800;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            line-height: 1.2; margin-bottom: 0.6rem;
+        }
+        .subtitle { color: var(--warm-gray); font-size: 1.1rem; }
+
+        .nav-pills { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+        .nav-pill {
+            padding: 0.65rem 1.6rem; border-radius: 50px; background: white;
+            border: 2px solid transparent; color: var(--slate); cursor: pointer;
+            transition: all 0.3s ease; font-weight: 600; font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+        }
+        .nav-pill:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.11); }
+        .nav-pill.active { background: var(--gradient-nature); color: white; box-shadow: 0 4px 18px rgba(94,234,212,0.35); }
+
+        .phase-track { display: flex; gap: 0.4rem; justify-content: center; margin-bottom: 2rem; }
+        .phase-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(94,234,212,0.25); transition: all 0.3s ease; cursor: pointer; }
+        .phase-dot.active { background: var(--deep-teal); transform: scale(1.3); }
+        .phase-dot.done { background: rgba(94,234,212,0.6); }
+
+        .page { display: none; animation: fadeIn 0.55s ease both; }
+        .page.active { display: block; }
+
+        .card {
+            background: white; border-radius: 20px; padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.07); margin-bottom: 2rem;
+            position: relative; overflow: hidden; transition: all 0.3s ease;
+        }
+        .card::before { content: ''; position: absolute; top:0; left:0; right:0; height:4px; background: var(--gradient-nature); }
+        .card.warm::before { background: var(--gradient-warm); }
+        .card.earth::before { background: var(--gradient-earth); }
+        .card.calm::before { background: var(--gradient-calm); }
+        .card.fire::before { background: var(--gradient-fire); }
+
+        .card h2 { font-size: 1.5rem; font-weight: 700; color: var(--midnight); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+        .icon-circle { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; flex-shrink: 0; }
+        .icon-nature { background: var(--gradient-nature); }
+        .icon-warm { background: var(--gradient-warm); }
+        .icon-earth { background: var(--gradient-earth); }
+        .icon-calm { background: var(--gradient-calm); }
+        .icon-fire { background: var(--gradient-fire); }
+
+        .timing-badge { font-size: 0.78rem; font-weight: 600; background: rgba(94,234,212,0.12); color: var(--deep-teal); padding: 0.25rem 0.75rem; border-radius: 50px; border: 1px solid rgba(94,234,212,0.25); margin-left: auto; }
+
+        /* RBT */
+        .rbt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+        .rbt-card { padding: 1.5rem; border-radius: 16px; text-align: center; border: 2px solid transparent; transition: all 0.3s ease; }
+        .rbt-card:hover { transform: translateY(-4px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .rbt-rose { background: rgba(253,164,175,0.1); border-color: rgba(253,164,175,0.4); }
+        .rbt-bud { background: rgba(135,168,120,0.1); border-color: rgba(135,168,120,0.4); }
+        .rbt-thorn { background: rgba(192,132,252,0.1); border-color: rgba(192,132,252,0.4); }
+        .rbt-symbol { font-size: 2rem; margin-bottom: 0.5rem; display: block; }
+        .rbt-label { font-size: 1.1rem; font-weight: 700; color: var(--midnight); margin-bottom: 0.4rem; }
+        .rbt-desc { font-size: 0.9rem; color: var(--slate); }
+
+        .topic-question { background: linear-gradient(135deg, rgba(102,126,234,0.06) 0%, rgba(118,75,162,0.06) 100%); border-left: 4px solid; border-image: var(--gradient-calm) 1; padding: 1.25rem 1.5rem; border-radius: 0 12px 12px 0; margin-top: 1.5rem; }
+        .topic-question .tq-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-bottom: 0.5rem; }
+        .topic-question p { color: var(--midnight); font-size: 1.05rem; font-style: italic; }
+
+        .pass-reminder { display: flex; align-items: flex-start; gap: 0.75rem; background: rgba(94,234,212,0.08); border: 1px solid rgba(94,234,212,0.25); padding: 1rem 1.25rem; border-radius: 12px; margin-top: 1.25rem; font-size: 0.92rem; color: var(--slate); }
+        .pass-reminder .sym { color: var(--deep-teal); font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+        /* Psych expandable */
+        .psych-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+        .psych-card { background: var(--pearl); border-radius: 16px; border: 1.5px solid rgba(94,234,212,0.18); overflow: hidden; transition: all 0.3s ease; }
+        .psych-card:hover { border-color: var(--primary-teal); box-shadow: 0 6px 25px rgba(94,234,212,0.15); }
+        .psych-header { padding: 1.25rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; user-select: none; }
+        .psych-header-left { display: flex; align-items: center; gap: 0.75rem; }
+        .psych-symbol { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .psych-symbol.teal { background: rgba(94,234,212,0.15); color: var(--deep-teal); }
+        .psych-symbol.purple { background: rgba(192,132,252,0.15); color: #9333ea; }
+        .psych-symbol.rose { background: rgba(253,164,175,0.2); color: #e11d48; }
+        .psych-symbol.sage { background: rgba(135,168,120,0.2); color: #4a7c59; }
+        .psych-symbol.blue { background: rgba(147,197,253,0.2); color: #2563eb; }
+        .psych-symbol.amber { background: rgba(252,211,77,0.2); color: #b45309; }
+        .psych-title { font-weight: 700; font-size: 1rem; color: var(--midnight); }
+        .psych-toggle { width: 28px; height: 28px; border-radius: 50%; background: rgba(94,234,212,0.12); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--deep-teal); font-size: 1rem; transition: all 0.3s ease; flex-shrink: 0; }
+        .psych-toggle.open { background: var(--deep-teal); color: white; transform: rotate(45deg); }
+        .psych-body { display: none; padding: 0 1.5rem 1.5rem; color: var(--slate); font-size: 0.95rem; line-height: 1.7; animation: slideUp 0.3s ease both; }
+        .psych-body.open { display: block; }
+        .psych-body ul { list-style: none; margin-top: 0.75rem; }
+        .psych-body ul li { padding: 0.4rem 0 0.4rem 1.25rem; position: relative; }
+        .psych-body ul li::before { content: '◆'; position: absolute; left: 0; color: var(--primary-teal); font-size: 0.6rem; top: 0.65rem; }
+
+        /* Discussion */
+        .discussion-stack { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.25rem; }
+        .disc-question { background: linear-gradient(135deg, rgba(253,164,175,0.06) 0%, rgba(192,132,252,0.06) 100%); border: 1.5px solid rgba(192,132,252,0.2); border-radius: 14px; padding: 1.25rem 1.5rem; transition: all 0.3s ease; }
+        .disc-question:hover { border-color: rgba(192,132,252,0.4); transform: translateX(4px); }
+        .disc-q-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9333ea; margin-bottom: 0.4rem; }
+        .disc-q-text { color: var(--midnight); font-size: 1rem; font-weight: 500; }
+
+        /* ========== SPIN WHEEL ========== */
+        .wheel-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem 0 2rem;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 1rem auto;
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 28px solid var(--midnight);
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        #spinCanvas {
+            border-radius: 50%;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.15), 0 0 0 6px white, 0 0 0 8px rgba(94,234,212,0.3);
+            display: block;
+        }
+
+        .spin-btn {
+            margin-top: 1.5rem;
+            padding: 1rem 3rem;
+            background: var(--gradient-calm);
+            color: white; border: none;
+            border-radius: 50px;
+            font-size: 1.1rem; font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(102,126,234,0.4);
+            letter-spacing: 0.04em;
+        }
+        .spin-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(102,126,234,0.5); }
+        .spin-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+        .spin-counter {
+            margin-top: 0.75rem;
+            font-size: 0.88rem;
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        /* Result reveal */
+        .result-panel {
+            display: none;
+            width: 100%;
+            margin-top: 2rem;
+            animation: pop 0.5s ease both;
+        }
+        .result-panel.show { display: block; }
+
+        .result-header {
+            padding: 1.5rem 2rem;
+            border-radius: 16px 16px 0 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .result-symbol { font-size: 2.2rem; }
+        .result-title { font-size: 1.4rem; font-weight: 800; }
+        .result-subtitle { font-size: 0.9rem; opacity: 0.85; margin-top: 0.2rem; }
+
+        .result-body {
+            background: white;
+            border-radius: 0 0 16px 16px;
+            border: 2px solid rgba(0,0,0,0.06);
+            border-top: none;
+            overflow: hidden;
+        }
+
+        .result-fact {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        .result-fact-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .result-fact-text { color: var(--midnight); font-size: 0.97rem; line-height: 1.7; }
+
+        .myth-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .myth-col {
+            padding: 1.25rem 1.5rem;
+        }
+        .myth-col:first-child { border-right: 1px solid rgba(0,0,0,0.06); }
+
+        .myth-badge {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+            text-transform: uppercase; padding: 0.2rem 0.7rem;
+            border-radius: 50px; margin-bottom: 0.6rem;
+        }
+        .myth-badge.myth { background: rgba(253,164,175,0.2); color: #be123c; }
+        .myth-badge.fact { background: rgba(94,234,212,0.2); color: var(--deep-teal); }
+
+        .myth-text { color: var(--slate); font-size: 0.92rem; line-height: 1.6; }
+
+        .result-questions {
+            padding: 1.25rem 1.5rem;
+            background: linear-gradient(135deg, rgba(102,126,234,0.04) 0%, rgba(118,75,162,0.04) 100%);
+        }
+        .result-questions h4 { color: var(--midnight); font-weight: 700; margin-bottom: 0.9rem; font-size: 0.95rem; }
+        .result-q {
+            display: flex; gap: 0.75rem; align-items: flex-start;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.93rem; color: var(--slate);
+        }
+        .result-q:last-child { border-bottom: none; padding-bottom: 0; }
+        .q-num {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: var(--gradient-nature); color: white;
+            font-size: 0.72rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0; margin-top: 0.1rem;
+        }
+
+        /* Spun topics tracker */
+        .topics-tracker {
+            display: flex; flex-wrap: wrap; gap: 0.5rem;
+            margin-top: 1rem; justify-content: center;
+        }
+        .topic-chip {
+            font-size: 0.78rem; font-weight: 600;
+            padding: 0.3rem 0.8rem; border-radius: 50px;
+            border: 1.5px solid rgba(94,234,212,0.3);
+            color: var(--slate); background: white;
+            transition: all 0.3s ease;
+        }
+        .topic-chip.done { background: var(--gradient-nature); color: white; border-color: transparent; }
+
+        /* Takeaways / Closing */
+        .takeaway-list { list-style: none; display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.25rem; }
+        .takeaway-list li { display: flex; align-items: flex-start; gap: 0.9rem; padding: 1rem 1.2rem; background: white; border-radius: 12px; border: 1px solid rgba(135,168,120,0.2); box-shadow: 0 2px 10px rgba(0,0,0,0.04); transition: all 0.3s ease; }
+        .takeaway-list li:hover { transform: translateX(4px); border-color: rgba(135,168,120,0.45); }
+        .takeaway-sym { color: var(--sage); font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+        .checkout-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin-top: 1.25rem; }
+        .checkout-option { background: white; border: 2px solid rgba(94,234,212,0.2); border-radius: 14px; padding: 1.25rem; text-align: center; cursor: pointer; transition: all 0.3s ease; }
+        .checkout-option:hover, .checkout-option.selected { border-color: var(--primary-teal); box-shadow: 0 4px 18px rgba(94,234,212,0.2); transform: translateY(-3px); }
+        .checkout-option.selected { background: rgba(94,234,212,0.06); }
+        .checkout-sym { font-size: 1.8rem; margin-bottom: 0.5rem; display: block; }
+        .checkout-label { font-weight: 700; color: var(--midnight); margin-bottom: 0.25rem; font-size: 0.95rem; }
+        .checkout-desc { font-size: 0.85rem; color: var(--slate); }
+
+        .btn { padding: 0.75rem 2rem; background: var(--gradient-nature); color: white; border: none; border-radius: 50px; font-size: 0.97rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(94,234,212,0.3); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(94,234,212,0.42); }
+        .btn-secondary { background: white; color: var(--deep-teal); border: 2px solid var(--primary-teal); box-shadow: none; margin-left: 0.75rem; }
+        .btn-secondary:hover { background: rgba(94,234,212,0.07); }
+
+        .crisis-footer { margin-top: 3rem; padding: 1.5rem 2rem; background: white; border-radius: 16px; border: 1px solid rgba(94,234,212,0.2); text-align: center; font-size: 0.88rem; color: var(--slate); box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+        .crisis-footer strong { color: var(--midnight); }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-pill { padding: 0.55rem 1.1rem; font-size: 0.85rem; }
+            .myth-row { grid-template-columns: 1fr; }
+            .myth-col:first-child { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
+            .wheel-wrapper { width: 270px; height: 270px; }
+            #spinCanvas { width: 270px; height: 270px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shape bg-1"></div>
+    <div class="bg-shape bg-2"></div>
+    <div class="bg-shape bg-3"></div>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="header-eyebrow">Neuroscience Group — Adolescents</div>
+            <h1>Your Brain, Explained</h1>
+            <p class="subtitle">What's actually happening up there — and why it matters</p>
+        </div>
+
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0, this)">Opening</button>
+            <button class="nav-pill" onclick="showPage(1, this)">Feelings</button>
+            <button class="nav-pill" onclick="showPage(2, this)">Brain Basics</button>
+            <button class="nav-pill" onclick="showPage(3, this)">Discussion</button>
+            <button class="nav-pill" onclick="showPage(4, this)">Spin It</button>
+            <button class="nav-pill" onclick="showPage(5, this)">Closing</button>
+        </div>
+
+        <div class="phase-track">
+            <div class="phase-dot active" onclick="showPage(0)"></div>
+            <div class="phase-dot" onclick="showPage(1)"></div>
+            <div class="phase-dot" onclick="showPage(2)"></div>
+            <div class="phase-dot" onclick="showPage(3)"></div>
+            <div class="phase-dot" onclick="showPage(4)"></div>
+            <div class="phase-dot" onclick="showPage(5)"></div>
+        </div>
+
+        <!-- ======== PAGE 0: OPENING ======== -->
+        <div class="page active" id="page0">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-nature">✦</div>
+                    Welcome
+                    <span class="timing-badge">3 min</span>
+                </h2>
+                <p style="color:var(--slate); line-height:1.8; margin-bottom:1rem;">
+                    Today we're getting into actual neuroscience — the real science of what's happening in your brain when 
+                    you feel overwhelmed, freeze up, take risks, can't focus, or feel things intensely.
+                </p>
+                <p style="color:var(--slate); line-height:1.8; margin-bottom:1rem;">
+                    The big idea: <strong>a lot of what gets labeled as a personal flaw is actually a nervous system doing exactly what it was built to do.</strong> 
+                    Understanding that doesn't make hard stuff disappear — but it changes how you talk to yourself about it.
+                </p>
+                <p style="color:var(--slate); line-height:1.8;">
+                    We'll start with a feelings check-in, do some learning, have real talk, and then hit the <strong>spin wheel</strong> — 
+                    the main event.
+                </p>
+                <div class="pass-reminder" style="margin-top:1.25rem;">
+                    <span class="sym">◇</span>
+                    <div>Passes are always okay on anything throughout today. Fidgets, movement, cameras off — all welcome.</div>
+                </div>
+            </div>
+
+            <div style="text-align:right;">
+                <button class="btn" onclick="showPage(1)">Feelings Check-In →</button>
+            </div>
+        </div>
+
+        <!-- ======== PAGE 1: FEELINGS CHECK-IN ======== -->
+        <div class="page" id="page1">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-warm">◈</div>
+                    Feelings Check-In
+                    <span class="timing-badge">8–10 min</span>
+                </h2>
+                <p style="color:var(--slate); margin-bottom:0.5rem; line-height:1.7;">
+                    Click a color on the wheel to pick a core feeling. Then get more specific with the chips below. 
+                    Pick as many as feel true — feelings stack.
+                </p>
+                <div class="pass-reminder" style="margin-bottom:1.5rem;">
+                    <span class="sym">◇</span>
+                    <div><strong>Pass is always an option.</strong> Tap, share, or just sit with it.</div>
+                </div>
+
+                <!-- Wheel + hover label layout -->
+                <div style="display:flex; flex-direction:column; align-items:center; gap:1rem; margin-bottom:1.5rem;">
+                    <div style="position:relative; display:inline-block;">
+                        <canvas id="feelCanvas" width="380" height="380"
+                            style="display:block; cursor:pointer; border-radius:50%;
+                                   box-shadow: 0 8px 40px rgba(0,0,0,0.13), 0 0 0 5px white, 0 0 0 7px rgba(94,234,212,0.25);">
+                        </canvas>
+                        <!-- Center hub -->
+                        <div id="feelHub" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+                            width:80px; height:80px; background:white; border-radius:50%;
+                            display:flex; flex-direction:column; align-items:center; justify-content:center;
+                            box-shadow:0 4px 18px rgba(0,0,0,0.1); border:3px solid rgba(94,234,212,0.3);
+                            pointer-events:none; transition: all 0.2s ease; text-align:center; padding:4px;">
+                            <div id="feelHubEmoji" style="font-size:1.5rem; line-height:1;">🧠</div>
+                            <div id="feelHubLabel" style="font-size:0.6rem; font-weight:700; color:var(--slate); margin-top:2px; line-height:1.2; max-width:68px; word-wrap:break-word;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-emotion chips grouped by core -->
+                <div id="subChipsContainer" style="margin-bottom:1.5rem;"></div>
+
+                <!-- Selected display -->
+                <div id="selectedDisplay" style="display:none; animation: slideUp 0.4s ease both;">
+                    <div style="background:linear-gradient(135deg,rgba(94,234,212,0.06) 0%,rgba(147,197,253,0.06) 100%);
+                                border:2px solid rgba(94,234,212,0.25); border-radius:16px; padding:1.5rem;">
+                        <div style="font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin-bottom:0.75rem;">Selected</div>
+                        <div id="selectedChips" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.1rem;"></div>
+                        <div id="feelPromptText" style="color:var(--midnight); font-size:1rem; font-style:italic; line-height:1.7; border-left:3px solid var(--primary-teal); padding-left:1rem;"></div>
+                    </div>
+                </div>
+
+                <div style="text-align:center; margin-top:1.25rem;">
+                    <button class="btn btn-secondary" onclick="resetWheel()" style="margin-left:0;">Clear & Reset</button>
+                </div>
+            </div>
+
+            <!-- Body connection card -->
+            <div class="card earth">
+                <h2>
+                    <div class="icon-circle icon-earth">≋</div>
+                    Where Does That Live in Your Body?
+                </h2>
+                <p style="color:var(--slate); margin-bottom:1.25rem; line-height:1.8;">
+                    After naming your feeling — take a breath and notice: <em>where do you feel it physically?</em>
+                    This is interoception — a real brain skill we'll talk more about today.
+                </p>
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:1rem;">
+                    <div style="background:rgba(253,164,175,0.08); border:1.5px solid rgba(253,164,175,0.3); border-radius:14px; padding:1.1rem; text-align:center;">
+                        <div style="font-size:1.5rem; margin-bottom:0.4rem;">🔥</div>
+                        <div style="font-weight:700; color:var(--midnight); margin-bottom:0.3rem; font-size:0.95rem;">Heat / Tension</div>
+                        <div style="font-size:0.88rem; color:var(--slate);">Chest, jaw, shoulders — often anger or anxiety activating</div>
+                    </div>
+                    <div style="background:rgba(147,197,253,0.1); border:1.5px solid rgba(147,197,253,0.35); border-radius:14px; padding:1.1rem; text-align:center;">
+                        <div style="font-size:1.5rem; margin-bottom:0.4rem;">❄️</div>
+                        <div style="font-weight:700; color:var(--midnight); margin-bottom:0.3rem; font-size:0.95rem;">Heaviness / Cold</div>
+                        <div style="font-size:0.88rem; color:var(--slate);">Stomach, limbs, whole body — often sadness or shutdown</div>
+                    </div>
+                    <div style="background:rgba(252,211,77,0.1); border:1.5px solid rgba(252,211,77,0.4); border-radius:14px; padding:1.1rem; text-align:center;">
+                        <div style="font-size:1.5rem; margin-bottom:0.4rem;">⚡</div>
+                        <div style="font-weight:700; color:var(--midnight); margin-bottom:0.3rem; font-size:0.95rem;">Buzzing / Racing</div>
+                        <div style="font-size:0.88rem; color:var(--slate);">Heart, stomach, throat — excitement, fear, or anticipation</div>
+                    </div>
+                    <div style="background:rgba(94,234,212,0.08); border:1.5px solid rgba(94,234,212,0.25); border-radius:14px; padding:1.1rem; text-align:center;">
+                        <div style="font-size:1.5rem; margin-bottom:0.4rem;">🌊</div>
+                        <div style="font-weight:700; color:var(--midnight); margin-bottom:0.3rem; font-size:0.95rem;">Numb / Empty</div>
+                        <div style="font-size:0.88rem; color:var(--slate);">Hard to feel much — a nervous system protect mode</div>
+                    </div>
+                </div>
+                <div class="pass-reminder" style="margin-top:1.25rem;">
+                    <span class="sym">◇</span>
+                    <div>No pressure to share what you notice — just noticing is the practice.</div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                <button class="btn btn-secondary" onclick="showPage(0)">← Opening</button>
+                <button class="btn" onclick="showPage(2)">Brain Basics →</button>
+            </div>
+        </div>
+
+        <!-- ======== PAGE 2: BRAIN BASICS ======== -->
+        <div class="page" id="page2">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-calm">◎</div>
+                    The Basics — What You Need to Know
+                    <span class="timing-badge">12 min</span>
+                </h2>
+                <p style="color:var(--slate); margin-bottom:1.5rem;">
+                    Tap any section to explore. You don't have to read everything — follow what's interesting to you.
+                </p>
+
+                <div class="psych-grid">
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol purple">◭</div>
+                                <div class="psych-title">Why Your Brain Reacts Before You Can Think</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>The brain has two key players in emotional situations: the <strong>amygdala</strong> — your threat detector, fast and automatic — and the <strong>prefrontal cortex (PFC)</strong> — your thinking, planning, and braking system. The amygdala fires first. Always.</p>
+                            <ul>
+                                <li>When something feels threatening, the amygdala activates in milliseconds — before conscious thought</li>
+                                <li>The PFC takes a few seconds to "come online" — by then, a reaction may have already happened</li>
+                                <li>The PFC is still developing through the mid-20s, meaning the brakes are often slower than the engine</li>
+                                <li>This is neurological — not a character flaw</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--soft-purple);">
+                                <strong>Research:</strong> Sarah-Jayne Blakemore (UCL) found that social threat — embarrassment, rejection, exclusion — activates the same neural alarm circuits as physical danger. That's why it can feel so high-stakes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol rose">✿</div>
+                                <div class="psych-title">The Nervous System's Three Modes</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>Your autonomic nervous system constantly scans for safety or threat — below conscious awareness. Stephen Porges' <strong>Polyvagal Theory</strong> identifies three states:</p>
+                            <ul>
+                                <li><strong>Ventral vagal (safe & social)</strong> — calm, present, connected, able to think clearly</li>
+                                <li><strong>Sympathetic (fight or flight)</strong> — mobilized, reactive, heart racing, tunnel vision</li>
+                                <li><strong>Dorsal vagal (freeze or collapse)</strong> — shut down, numb, disconnected, can't move or speak</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--warm-rose);">
+                                <strong>Key insight:</strong> You can't think your way out of fight/flight or freeze. The body needs to shift first — paced breathing, movement, cold water, co-regulation with a safe person. Then thinking becomes available again.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol teal">◈</div>
+                                <div class="psych-title">Neuroplasticity — Your Brain Physically Rewires</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>Every time neurons fire together, their connection strengthens. Donald Hebb called it: <em>"neurons that fire together, wire together."</em> Your brain is not fixed — it is a living structure shaped by what you do repeatedly.</p>
+                            <ul>
+                                <li>Repeated thoughts, reactions, and habits carve deeper neural pathways — making them more automatic</li>
+                                <li>New skills and responses literally build new connections over time</li>
+                                <li>The brain's capacity for change is especially high during adolescence and early adulthood</li>
+                                <li>Using a coping skill instead of a default reaction is brain-building — every single time</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--primary-teal);">
+                                <strong>The implication:</strong> What you practice becomes automatic. The question is what you want to practice.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol amber">◆</div>
+                                <div class="psych-title">Dopamine — Anticipation, Not Just Pleasure</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p><strong>Dopamine</strong> is often called the "pleasure chemical" — but that's incomplete. It's more accurately the <em>anticipation and motivation</em> chemical. It spikes when you expect a reward, not just when you receive one.</p>
+                            <ul>
+                                <li>Dopamine drives seeking behavior — scrolling, checking notifications, taking risks</li>
+                                <li>After an artificial spike, dopamine drops below baseline — leaving you feeling worse than before</li>
+                                <li>Social media platforms are specifically engineered around dopamine's anticipation loop</li>
+                                <li>Sustainable sources: exercise, creative flow, genuine connection, accomplishment</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--amber);">
+                                <strong>The pattern to recognize:</strong> If an activity consistently leaves you feeling emptier afterward than before, that's dopamine crash. That information is worth something.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol sage">◇</div>
+                                <div class="psych-title">Trauma & the Brain</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>When something threatening happens, the amygdala stores the experience differently — in sensory fragments rather than a clear narrative. This is why trauma doesn't behave like a regular memory.</p>
+                            <ul>
+                                <li>A smell, sound, or tone of voice can activate a full threat response — the body doesn't know it's in the past</li>
+                                <li>Freeze, panic, rage, and dissociation are autonomic responses — they happen below conscious choice</li>
+                                <li>The brain isn't broken — it learned to protect you. Protection patterns can change.</li>
+                                <li>Healing happens through safety, relationships, and body-based work — not just talking about it</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--sage);">
+                                <strong>Bessel van der Kolk:</strong> "Trauma is not the story of something that happened back then. It's the current imprint of that pain, horror, and fear living in people now."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="psych-card">
+                        <div class="psych-header" onclick="togglePsych(this)">
+                            <div class="psych-header-left">
+                                <div class="psych-symbol blue">≋</div>
+                                <div class="psych-title">Sleep & the Brain</div>
+                            </div>
+                            <button class="psych-toggle" tabindex="-1">+</button>
+                        </div>
+                        <div class="psych-body">
+                            <p>Sleep is when the brain consolidates learning, clears metabolic waste, and processes emotional experiences. It's not passive downtime — it's active maintenance.</p>
+                            <ul>
+                                <li>A biological shift during adolescence (circadian phase delay) genuinely moves the sleep/wake cycle later</li>
+                                <li>Sleep deprivation directly worsens emotional regulation, impulse control, and memory consolidation</li>
+                                <li>Even one poor night increases amygdala reactivity by up to 60%</li>
+                                <li>During deep sleep, the glymphatic system literally flushes toxins from the brain</li>
+                            </ul>
+                            <div style="margin-top:0.85rem; background:white; border-radius:10px; padding:0.85rem; font-size:0.9rem; border-left:3px solid var(--calm-blue);">
+                                <strong>Matthew Walker (Why We Sleep):</strong> Sleep is the single most effective thing a person can do to reset their brain and body's health each day. No drug or intervention comes close.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                <button class="btn btn-secondary" onclick="showPage(1)">← Feelings</button>
+                <button class="btn" onclick="showPage(3)">Discussion →</button>
+            </div>
+        </div>
+
+        <!-- ======== PAGE 3: DISCUSSION ======== -->
+        <div class="page" id="page3">
+                <p style="color:var(--slate); margin-bottom:0.5rem;">Follow the group's energy — one honest conversation beats rushing through all five.</p>
+                <div class="pass-reminder" style="margin-bottom:1.5rem;">
+                    <span class="sym">◇</span>
+                    <div>Passes always okay. Listening counts.</div>
+                </div>
+                <div class="discussion-stack">
+                    <div class="disc-question">
+                        <div class="disc-q-label">Personal Connection</div>
+                        <div class="disc-q-text">Was there anything in the brain basics that actually explained something about yourself — like "oh, that's why that happens"?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">Development</div>
+                        <div class="disc-q-text">How does it land to hear that the brain's "brakes" are still developing into the mid-20s? Does understanding the neurology behind reactivity change anything — or does it feel abstract?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">Nervous System</div>
+                        <div class="disc-q-text">Which mode does your nervous system seem to go to most — fight/flight (reactive, intense) or freeze (shut down, numb)? What brings you back to feeling okay?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">Neuroplasticity</div>
+                        <div class="disc-q-text">If your brain physically changes based on what you repeat — what's one pattern you'd want to strengthen, and one you'd want to let go of?</div>
+                    </div>
+                    <div class="disc-question">
+                        <div class="disc-q-label">Real Talk</div>
+                        <div class="disc-q-text">Is there something you've been hard on yourself about that makes more sense now, knowing how the brain works?</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                <button class="btn btn-secondary" onclick="showPage(2)">← Brain Basics</button>
+                <button class="btn" onclick="showPage(4)">Spin It →</button>
+            </div>
+        </div>
+
+        <!-- ======== PAGE 4: SPIN WHEEL ======== -->
+        <div class="page" id="page4">
+
+            <div class="card fire">
+                <h2>
+                    <div class="icon-circle icon-fire">◈</div>
+                    Spin the Brain Wheel
+                    <span class="timing-badge">15–20 min</span>
+                </h2>
+
+                <p style="color:var(--slate); margin-bottom:0.5rem; line-height:1.7;">
+                    Spin the wheel to land on a brain topic. Each spin unlocks a <strong>real neuroscience fact</strong>, 
+                    a <strong>myth vs. fact</strong>, and <strong>discussion questions</strong> just for that topic. 
+                    Try to hit all 6 — or let time decide how many you get through.
+                </p>
+
+                <div class="pass-reminder" style="margin-bottom:1.25rem;">
+                    <span class="sym">◇</span>
+                    <div>React, debate, connect it to your life — or just listen. No wrong way to engage.</div>
+                </div>
+
+                <div class="wheel-section">
+                    <div class="wheel-wrapper">
+                        <div class="wheel-pointer"></div>
+                        <canvas id="spinCanvas" width="320" height="320"></canvas>
+                    </div>
+
+                    <!-- Topic chips -->
+                    <div class="topics-tracker" id="topicsTracker"></div>
+
+                    <button class="spin-btn" id="spinButton" onclick="spinWheel()">SPIN</button>
+                    <div class="spin-counter" id="spinCounter">Tap to spin — land on any brain topic</div>
+                </div>
+
+                <div class="result-panel" id="resultPanel"></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                <button class="btn btn-secondary" onclick="showPage(3)">← Discussion</button>
+                <button class="btn" onclick="showPage(5)">Closing →</button>
+            </div>
+        </div>
+
+        <!-- ======== PAGE 5: CLOSING ======== -->
+        <div class="page" id="page5">
+
+            <div class="card">
+                <h2>
+                    <div class="icon-circle icon-nature">◇</div>
+                    Key Takeaways
+                    <span class="timing-badge">5 min</span>
+                </h2>
+                <ul class="takeaway-list">
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Your brain is under construction.</strong> The prefrontal cortex — your "thinking and braking" system — isn't done until your mid-20s. Intense reactions aren't character flaws.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Your nervous system runs on autopilot.</strong> Fight, flight, and freeze happen before you can think — which is why body-based skills work, and why "just calm down" doesn't.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Neuroplasticity is real.</strong> The brain physically rewires based on what you repeat. Skills you practice — including coping skills — literally build new pathways.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Understanding your brain isn't about lowering the bar.</strong> It's getting accurate information — so you can make clearer choices, ask for the right support, and stop fighting yourself for things that are neurological.</div>
+                    </li>
+                    <li>
+                        <span class="takeaway-sym">◆</span>
+                        <div><strong>Trauma responses, sleep struggles, dopamine crashes</strong> — these are brain states, not character flaws. And brain states can shift.</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card warm">
+                <h2>
+                    <div class="icon-circle icon-warm">✦</div>
+                    Closing Check-Out
+                    <span class="timing-badge">5–7 min</span>
+                </h2>
+                <p style="color:var(--slate); margin-bottom:1.25rem;">One last round. Share your name and one of the following — or pass:</p>
+                <div class="checkout-options">
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">✦</span>
+                        <div class="checkout-label">One word</div>
+                        <div class="checkout-desc">How you're leaving today</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◈</span>
+                        <div class="checkout-label">One thing</div>
+                        <div class="checkout-desc">That actually surprised you today</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◆</span>
+                        <div class="checkout-label">One shift</div>
+                        <div class="checkout-desc">In how you see yourself or your brain</div>
+                    </div>
+                    <div class="checkout-option" onclick="selectCheckout(this)">
+                        <span class="checkout-sym">◇</span>
+                        <div class="checkout-label">Pass</div>
+                        <div class="checkout-desc">"I'm here, and that's enough"</div>
+                    </div>
+                </div>
+                <div class="pass-reminder" style="margin-top:1.5rem;">
+                    <span class="sym">◇</span>
+                    <div><strong>Facilitator closing:</strong> The brain is doing a lot — most of it below conscious awareness. Knowing that changes the conversation. Thanks for being here and showing up to this.</div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+                <button class="btn btn-secondary" onclick="showPage(4)">← Spin It</button>
+                <button class="btn" onclick="showPage(0)">Start Over ↺</button>
+            </div>
+        </div>
+
+        <div class="crisis-footer">
+            <strong>Support is always available.</strong>
+            If you're struggling, please reach out to your treatment team or a trusted adult.<br>
+            Crisis Text Line: <strong>Text HOME to 741741</strong> &nbsp;|&nbsp; 988 Lifeline: <strong>Call or text 988</strong>
+        </div>
+
+    </div>
+
+    <script>
+        // ---- Nav ----
+        function showPage(index, btn) {
+            document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === index));
+            if (btn) {
+                document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+            } else {
+                document.querySelectorAll('.nav-pill').forEach((p, i) => p.classList.toggle('active', i === index));
+            }
+            document.querySelectorAll('.phase-dot').forEach((d, i) => {
+                d.classList.remove('active', 'done');
+                if (i === index) d.classList.add('active');
+                else if (i < index) d.classList.add('done');
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function togglePsych(header) {
+            const body = header.nextElementSibling;
+            const toggle = header.querySelector('.psych-toggle');
+            const isOpen = body.classList.contains('open');
+            body.classList.toggle('open', !isOpen);
+            toggle.classList.toggle('open', !isOpen);
+        }
+
+        function selectCheckout(el) {
+            document.querySelectorAll('.checkout-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        // ---- Wheel Data ----
+        const topics = [
+            {
+                id: 'teen-brain',
+                label: 'Amygdala\n& PFC',
+                color: '#C084FC',
+                symbol: '◭',
+                title: 'Amygdala vs. Prefrontal Cortex',
+                subtitle: 'The alarm vs. the brakes',
+                gradient: 'linear-gradient(135deg, #C084FC 0%, #9333ea 100%)',
+                fact: 'The amygdala (threat detector) fires in milliseconds — before conscious thought. The prefrontal cortex (planning, impulse control, perspective) takes several seconds to come online. The PFC continues developing until the mid-20s. This gap is real, measurable, and neurological — not a character issue.',
+                myth: 'Emotional reactions are just poor choices.',
+                mythFull: 'Strong emotional reactions often fire before the thinking brain is even involved. The amygdala hijacks before the PFC can weigh in. Understanding the timing changes how you interpret your own reactions — and how you recover.',
+                factLabel: 'Sarah-Jayne Blakemore (UCL): the social brain is heightened during adolescence, making rejection and exclusion activate genuine threat circuits — not just "overreacting."',
+                questions: [
+                    'Can you think of a reaction you had where your feelings were way ahead of your thinking? What happened after?',
+                    'Does knowing the amygdala fires first change how you interpret those moments in yourself or in others?',
+                    'What helps you get from amygdala-activated back to being able to think clearly?'
+                ]
+            },
+            {
+                id: 'nervous-system',
+                label: 'Nervous\nSystem',
+                color: '#5EEAD4',
+                symbol: '≋',
+                title: 'Nervous System Modes',
+                subtitle: 'Safe, activated, or shut down',
+                gradient: 'linear-gradient(135deg, #5EEAD4 0%, #14B8A6 100%)',
+                fact: 'Your autonomic nervous system runs three states: ventral vagal (safe, connected, thinking clearly), sympathetic (fight or flight — mobilized, reactive), and dorsal vagal (freeze, collapse, numb). These switches happen faster than conscious thought — your body decides before your brain catches up.',
+                myth: 'If you just tried harder, you could control your reactions.',
+                mythFull: 'Nervous system states activate below conscious control. You can\'t think your way out of fight/flight or freeze — but you can use body-based tools to shift states.',
+                factLabel: 'Stephen Porges\' Polyvagal Theory shows the vagus nerve plays a key role in how we regulate between safety, threat, and collapse states.',
+                questions: [
+                    'Which state do you recognize most in yourself — fight/flight (reactive) or freeze (numb/shutdown)?',
+                    'What does it feel like in your body when you shift from one state to another?',
+                    'Has anything ever actually helped you come back to feeling okay? What was it?'
+                ]
+            },
+            {
+                id: 'neuroplasticity',
+                label: 'Neuro-\nplasticity',
+                color: '#87A878',
+                symbol: '◆',
+                title: 'Neuroplasticity',
+                subtitle: 'Your brain physically rewires',
+                gradient: 'linear-gradient(135deg, #87A878 0%, #4a7c59 100%)',
+                fact: 'Every time you repeat a thought pattern or behavior, the neural pathway that supports it gets stronger — like a trail through grass that becomes a path, then a road. The teenage brain is more plastic than at any other stage of life. This makes adolescence a genuinely powerful window for change.',
+                myth: 'You\'re just wired a certain way and can\'t change.',
+                mythFull: 'The brain is not fixed. Neuroplasticity research shows that new habits, skills, and even thought patterns literally create new neural connections — and this capacity is highest in adolescence.',
+                factLabel: 'Hebb\'s Law: "Neurons that fire together, wire together." The more often a pathway is activated, the more automatic it becomes — for better or for worse.',
+                questions: [
+                    'What\'s one thought or reaction pattern in yourself that feels automatic — like it just happens without choosing?',
+                    'If you could rewire one thing about how you respond to stress, what would it be?',
+                    'What does it feel like to know that using coping skills is literally building new pathways in your brain?'
+                ]
+            },
+            {
+                id: 'dopamine',
+                label: 'Dopamine\n& Reward',
+                color: '#FCD34D',
+                symbol: '◈',
+                title: 'Dopamine & The Reward System',
+                subtitle: 'The motivation chemical',
+                gradient: 'linear-gradient(135deg, #FCD34D 0%, #F97316 100%)',
+                fact: 'Dopamine is primarily an anticipation chemical — it spikes when you expect a reward, not just when you get one. During adolescence, dopamine sensitivity is elevated, making rewards feel more intense and risks more compelling. Social media platforms are specifically engineered to exploit this anticipation loop.',
+                myth: 'Dopamine is the "happiness chemical."',
+                mythFull: 'Dopamine is about motivation and anticipation, not happiness. Artificially spiking dopamine (doom-scrolling, gambling) leads to a crash below baseline afterward — which is why these activities can leave you feeling worse.',
+                factLabel: 'Teen dopamine sensitivity peaks during adolescence, which is why peer approval, novelty, and risk-taking feel so compelling — and why consequences can feel abstract.',
+                questions: [
+                    'Can you think of something that gives you a dopamine hit followed by a crash — where you feel kind of empty after?',
+                    'What activities give you genuine satisfaction that lasts, rather than just a spike?',
+                    'How does social media fit into your dopamine system? Does knowing it\'s engineered to hook you change anything?'
+                ]
+            },
+            {
+                id: 'trauma',
+                label: 'Trauma &\nthe Brain',
+                color: '#FDA4AF',
+                symbol: '✿',
+                title: 'Trauma & the Brain',
+                subtitle: 'Why the body keeps score',
+                gradient: 'linear-gradient(135deg, #FDA4AF 0%, #e11d48 100%)',
+                fact: 'When something threatening happens, the amygdala (alarm system) stores the memory in fragments — sensory details, body sensations — rather than as a clear narrative story. This is why trauma can be triggered by a smell or a tone of voice years later. The brain didn\'t fail — it did exactly what it was built to do.',
+                myth: 'If something happened a long time ago, you should be over it by now.',
+                mythFull: 'Trauma is stored in the body and nervous system, not just in memory. Time alone doesn\'t resolve it — but safety, relationships, and body-based healing can.',
+                factLabel: 'Bessel van der Kolk\'s research shows that trauma responses are stored in subcortical brain structures — below the level of conscious memory, which is why talk therapy alone often isn\'t enough.',
+                questions: [
+                    'Has your body ever reacted to something before your mind could figure out why? What was that like?',
+                    'What does it feel like to hear that trauma responses are a protective mechanism — not a weakness?',
+                    'What kinds of things help you feel safe enough to come back to the present moment?'
+                ]
+            },
+            {
+                id: 'sleep',
+                label: 'Sleep &\nthe Brain',
+                color: '#93C5FD',
+                symbol: '◇',
+                title: 'Sleep & the Brain',
+                subtitle: 'Active maintenance, not downtime',
+                gradient: 'linear-gradient(135deg, #93C5FD 0%, #3b82f6 100%)',
+                fact: 'Sleep is when the brain consolidates learning, clears metabolic waste via the glymphatic system, and processes emotional memory. A biological circadian phase delay during adolescence genuinely shifts the body clock later — making early sleep biologically difficult. Even one night of poor sleep increases amygdala reactivity by up to 60%.',
+                myth: 'Poor sleep is mostly about laziness or too much phone time.',
+                mythFull: 'While screens intensify it, the underlying circadian shift is real biology. Matthew Walker\'s research is direct: sleep is the most powerful reset available to the brain. No medication or intervention comes close.',
+                factLabel: 'During deep sleep, the glymphatic system literally flushes toxins from the brain — a process that only happens during sleep. Cutting sleep skips this entirely.',
+                questions: [
+                    'How does your sleep affect your emotions and reactions on a given day? Can you feel the difference?',
+                    'Does it reframe anything to understand the late-night wakefulness as partly biological, not just behavioral?',
+                    'What\'s one realistic thing that might improve your sleep — even slightly?'
+                ]
+            }
+        ];
+
+        const wheelColors = topics.map(t => t.color);
+        const wheelLabels = topics.map(t => t.label);
+        let isSpinning = false;
+        let currentAngle = 0;
+        let spunTopics = new Set();
+
+        // Draw wheel
+        const canvas = document.getElementById('spinCanvas');
+        const ctx = canvas.getContext('2d');
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = cx - 4;
+        const numSlices = topics.length;
+        const sliceAngle = (2 * Math.PI) / numSlices;
+
+        function drawWheel(angle) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < numSlices; i++) {
+                const start = angle + i * sliceAngle;
+                const end = start + sliceAngle;
+
+                // Slice
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, start, end);
+                ctx.closePath();
+                ctx.fillStyle = wheelColors[i];
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // Label
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + sliceAngle / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+                ctx.shadowColor = 'rgba(0,0,0,0.3)';
+                ctx.shadowBlur = 3;
+
+                const lines = wheelLabels[i].split('\n');
+                const lineH = 14;
+                const totalH = lines.length * lineH;
+                lines.forEach((line, li) => {
+                    ctx.fillText(line, radius - 12, -totalH / 2 + li * lineH + lineH * 0.7);
+                });
+                ctx.restore();
+            }
+
+            // Center circle
+            ctx.beginPath();
+            ctx.arc(cx, cy, 22, 0, 2 * Math.PI);
+            ctx.fillStyle = 'white';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(94,234,212,0.4)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#1E293B';
+            ctx.font = 'bold 13px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🧠', cx, cy);
+        }
+
+        drawWheel(currentAngle);
+
+        // Topics tracker chips
+        function renderChips() {
+            document.getElementById('topicsTracker').innerHTML = topics.map(t =>
+                `<div class="topic-chip ${spunTopics.has(t.id) ? 'done' : ''}">${t.label.replace('\n', ' ')}</div>`
+            ).join('');
+        }
+        renderChips();
+
+        function spinWheel() {
+            if (isSpinning) return;
+            isSpinning = true;
+            document.getElementById('spinButton').disabled = true;
+            document.getElementById('resultPanel').classList.remove('show');
+
+            // Pick a random topic (favor unspun ones)
+            let targetIndex;
+            const unspun = topics.map((t, i) => i).filter(i => !spunTopics.has(topics[i].id));
+            if (unspun.length > 0) {
+                targetIndex = unspun[Math.floor(Math.random() * unspun.length)];
+            } else {
+                targetIndex = Math.floor(Math.random() * numSlices);
+            }
+
+            // Calculate spin so pointer (top = -π/2) lands on target slice center
+            const targetSliceCenter = targetIndex * sliceAngle + sliceAngle / 2;
+            const pointerAngle = -Math.PI / 2;
+            // We want: currentAngle + targetSliceCenter + extra full rotations = pointerAngle (mod 2π)
+            const extraSpins = (5 + Math.floor(Math.random() * 4)) * 2 * Math.PI;
+            const targetFinalAngle = pointerAngle - targetSliceCenter + extraSpins;
+            const spinAmount = targetFinalAngle - (currentAngle % (2 * Math.PI)) + (2 * Math.PI);
+
+            const duration = 3500 + Math.random() * 1000;
+            const startAngle = currentAngle;
+            const endAngle = currentAngle + spinAmount;
+            let startTime = null;
+
+            function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
+
+            function animate(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                currentAngle = startAngle + (endAngle - startAngle) * easeOut(progress);
+                drawWheel(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    currentAngle = endAngle;
+                    isSpinning = false;
+                    document.getElementById('spinButton').disabled = false;
+                    spunTopics.add(topics[targetIndex].id);
+                    renderChips();
+                    showResult(targetIndex);
+
+                    const remaining = topics.length - spunTopics.size;
+                    document.getElementById('spinCounter').textContent =
+                        remaining === 0 ? 'All 6 topics spun!' :
+                        `${spunTopics.size} of ${topics.length} topics explored — ${remaining} left`;
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        function showResult(index) {
+            const t = topics[index];
+            const panel = document.getElementById('resultPanel');
+
+            panel.innerHTML = `
+                <div class="result-header" style="background:${t.gradient};">
+                    <div class="result-symbol">${t.symbol}</div>
+                    <div>
+                        <div class="result-title">${t.title}</div>
+                        <div class="result-subtitle">${t.subtitle}</div>
+                    </div>
+                </div>
+                <div class="result-body">
+                    <div class="result-fact">
+                        <div class="result-fact-label" style="color:var(--deep-teal);">The Neuroscience</div>
+                        <div class="result-fact-text">${t.fact}</div>
+                        <div style="margin-top:0.85rem; background:var(--pearl); border-radius:10px; padding:0.85rem; font-size:0.88rem; color:var(--warm-gray); border-left:3px solid var(--primary-teal);">
+                            <strong style="color:var(--deep-teal);">Research note:</strong> ${t.factLabel}
+                        </div>
+                    </div>
+                    <div class="myth-row">
+                        <div class="myth-col">
+                            <div class="myth-badge myth">Myth</div>
+                            <div class="myth-text">"${t.myth}"</div>
+                        </div>
+                        <div class="myth-col">
+                            <div class="myth-badge fact">Fact</div>
+                            <div class="myth-text">${t.mythFull}</div>
+                        </div>
+                    </div>
+                    <div class="result-questions">
+                        <h4>Discussion Questions</h4>
+                        ${t.questions.map((q, i) => `
+                            <div class="result-q">
+                                <div class="q-num">${i+1}</div>
+                                <div>${q}</div>
+                            </div>`).join('')}
+                    </div>
+                </div>`;
+
+            panel.classList.add('show');
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ---- FEELINGS WHEEL ----
+        const feelGroups = [
+            { core: 'Happy',   emoji: '😊', color: '#4ade80', light: '#dcfce7',
+              subs: ['excited','grateful','hopeful','proud','playful','content'],
+              prompt: 'Notice what\'s generating the good feeling — that\'s data about what your brain and body find nourishing. Worth knowing.' },
+            { core: 'Calm',    emoji: '😌', color: '#2dd4bf', light: '#ccfbf1',
+              subs: ['peaceful','grounded','steady','present','safe','okay'],
+              prompt: 'Calm is a nervous system state, not just a vibe. Notice what\'s helping you feel regulated right now — that\'s a resource.' },
+            { core: 'Sad',     emoji: '😔', color: '#818cf8', light: '#e0e7ff',
+              subs: ['heavy','lonely','disappointed','grieving','hopeless','withdrawn'],
+              prompt: 'Sadness is often about loss — of something real or something expected. It tends to want to slow us down. That\'s not always wrong.' },
+            { core: 'Anxious', emoji: '😰', color: '#60a5fa', light: '#dbeafe',
+              subs: ['worried','overwhelmed','nervous','on edge','restless','scattered'],
+              prompt: 'Anxiety is your nervous system detecting something uncertain or threatening. The signal makes sense — even when the threat isn\'t fully clear yet.' },
+            { core: 'Angry',   emoji: '😠', color: '#f87171', light: '#fee2e2',
+              subs: ['frustrated','irritated','furious','resentful','defensive','bitter'],
+              prompt: 'Anger is almost always protecting something — a need, a boundary, a wound. What might be underneath it today?' },
+            { core: 'Scared',  emoji: '😨', color: '#fb923c', light: '#ffedd5',
+              subs: ['fearful','panicked','dread','unsafe','frozen','vulnerable'],
+              prompt: 'Fear is the threat response — old, fast, trying to keep you safe. It fired before you could even think. What is it protecting?' },
+            { core: 'Numb',    emoji: '😶', color: '#94a3b8', light: '#f1f5f9',
+              subs: ['disconnected','empty','flat','shutdown','checked out','blank'],
+              prompt: 'Numbness is often the nervous system saying "too much" — it\'s a protection mode, not a failure. Being here today is enough.' },
+            { core: 'Confused',emoji: '😵', color: '#c084fc', light: '#f3e8ff',
+              subs: ['uncertain','conflicted','lost','stuck','unsure','mixed up'],
+              prompt: 'Confusion often means more than one thing is true at once — or you\'re in a transition. You don\'t have to figure it out right now.' }
+        ];
+
+        // --- Canvas wheel: just 8 solid pie slices, big readable labels ---
+        const fc  = document.getElementById('feelCanvas');
+        const fctx = fc.getContext('2d');
+        const W   = fc.width;
+        const FCX = W / 2, FCY = W / 2;
+        const WHEEL_R = W / 2 - 6;       // outer radius
+        const NUM_F   = feelGroups.length;
+        const F_SLICE = (2 * Math.PI) / NUM_F;
+        const F_START = -Math.PI / 2;     // top = 12 o'clock
+
+        let selectedGroup = null;   // index of highlighted group (or null)
+        let selectedSubs  = new Set(); // "gi:si" keys
+
+        function drawFeel() {
+            fctx.clearRect(0, 0, W, W);
+
+            feelGroups.forEach((g, gi) => {
+                const a0  = F_START + gi * F_SLICE;
+                const a1  = a0 + F_SLICE;
+                const mid = a0 + F_SLICE / 2;
+                const sel = selectedGroup === gi;
+
+                // Slice
+                fctx.beginPath();
+                fctx.moveTo(FCX, FCY);
+                fctx.arc(FCX, FCY, WHEEL_R, a0, a1);
+                fctx.closePath();
+                fctx.fillStyle = sel ? g.color : g.color + 'c0';
+                fctx.fill();
+                fctx.strokeStyle = 'white';
+                fctx.lineWidth = 3;
+                fctx.stroke();
+
+                // Glow on selected
+                if (sel) {
+                    fctx.save();
+                    fctx.shadowColor = g.color;
+                    fctx.shadowBlur  = 18;
+                    fctx.beginPath();
+                    fctx.moveTo(FCX, FCY);
+                    fctx.arc(FCX, FCY, WHEEL_R, a0, a1);
+                    fctx.closePath();
+                    fctx.fillStyle = g.color;
+                    fctx.fill();
+                    fctx.restore();
+                }
+
+                // Label: positioned at 62% of radius, rotated to read outward
+                const labelR = WHEEL_R * 0.62;
+                const lx = FCX + Math.cos(mid) * labelR;
+                const ly = FCY + Math.sin(mid) * labelR;
+
+                fctx.save();
+                fctx.translate(lx, ly);
+                // Rotate so text reads outward; flip lower half (0 to π in canvas coords = below center)
+                let rot = mid + Math.PI / 2;
+                if (mid > 0 && mid < Math.PI) rot += Math.PI;
+                fctx.rotate(rot);
+                fctx.textAlign = 'center';
+                fctx.textBaseline = 'middle';
+                fctx.fillStyle = 'white';
+                fctx.font = `bold 14px -apple-system, BlinkMacSystemFont, sans-serif`;
+                fctx.shadowColor = 'rgba(0,0,0,0.4)';
+                fctx.shadowBlur = 4;
+                fctx.fillText(g.emoji + ' ' + g.core, 0, 0);
+                fctx.restore();
+            });
+
+            // Center white circle
+            fctx.beginPath();
+            fctx.arc(FCX, FCY, 44, 0, 2 * Math.PI);
+            fctx.fillStyle = 'white';
+            fctx.shadowColor = 'rgba(0,0,0,0.08)';
+            fctx.shadowBlur  = 12;
+            fctx.fill();
+            fctx.shadowBlur  = 0;
+            fctx.strokeStyle = 'rgba(94,234,212,0.4)';
+            fctx.lineWidth   = 3;
+            fctx.stroke();
+
+            // Brain emoji in center
+            fctx.font = '26px serif';
+            fctx.textAlign    = 'center';
+            fctx.textBaseline = 'middle';
+            fctx.fillText('🧠', FCX, FCY);
+        }
+
+        function feelHitTest(x, y) {
+            const dx = x - FCX, dy = y - FCY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 44 || dist > WHEEL_R) return null;
+            let angle = Math.atan2(dy, dx) - F_START;
+            if (angle < 0) angle += 2 * Math.PI;
+            return Math.floor(angle / F_SLICE) % NUM_F;
+        }
+
+        fc.addEventListener('click', e => {
+            const r = fc.getBoundingClientRect();
+            const sx = fc.width / r.width, sy = fc.height / r.height;
+            const gi = feelHitTest((e.clientX - r.left) * sx, (e.clientY - r.top) * sy);
+            if (gi === null) return;
+
+            if (selectedGroup === gi) {
+                selectedGroup = null;
+                selectedSubs.clear();
+            } else {
+                selectedGroup = gi;
+                selectedSubs.clear();
+            }
+            drawFeel();
+            renderSubChips();
+            updateFeelDisplay();
+        });
+
+        fc.addEventListener('mousemove', e => {
+            const r = fc.getBoundingClientRect();
+            const sx = fc.width / r.width, sy = fc.height / r.height;
+            fc.style.cursor = feelHitTest((e.clientX - r.left) * sx, (e.clientY - r.top) * sy) !== null ? 'pointer' : 'default';
+        });
+
+        // Sub-emotion chips below the wheel
+        function renderSubChips() {
+            const container = document.getElementById('subChipsContainer');
+            if (selectedGroup === null) { container.innerHTML = ''; return; }
+            const g = feelGroups[selectedGroup];
+            container.innerHTML = `
+                <div style="background:${g.light}; border:2px solid ${g.color}40; border-radius:16px; padding:1.25rem;">
+                    <div style="font-size:0.8rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:${g.color}; margin-bottom:0.85rem;">
+                        More specific — still ${g.core.toLowerCase()}:
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+                        ${g.subs.map((sub, si) => `
+                            <button onclick="toggleSub(${selectedGroup},${si})" id="sub_${selectedGroup}_${si}"
+                                style="padding:0.4rem 1rem; border-radius:50px; font-size:0.9rem; font-weight:600;
+                                       border:2px solid ${g.color}; background:white; color:${g.color};
+                                       cursor:pointer; transition:all 0.15s ease;"
+                                onmouseover="this.style.background='${g.color}';this.style.color='white'"
+                                onmouseout="if(!this.classList.contains('active')){this.style.background='white';this.style.color='${g.color}';}">
+                                ${sub}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+        }
+
+        function toggleSub(gi, si) {
+            const key = `${gi}:${si}`;
+            const btn = document.getElementById(`sub_${gi}_${si}`);
+            const g   = feelGroups[gi];
+            if (selectedSubs.has(key)) {
+                selectedSubs.delete(key);
+                btn.classList.remove('active');
+                btn.style.background = 'white';
+                btn.style.color = g.color;
+            } else {
+                selectedSubs.add(key);
+                btn.classList.add('active');
+                btn.style.background = g.color;
+                btn.style.color = 'white';
+            }
+            updateFeelDisplay();
+        }
+
+        function updateFeelDisplay() {
+            const display = document.getElementById('selectedDisplay');
+            const hasCore = selectedGroup !== null;
+            const hasSubs = selectedSubs.size > 0;
+            if (!hasCore && !hasSubs) { display.style.display = 'none'; return; }
+
+            display.style.display = 'block';
+            const chips = [];
+            if (hasCore) {
+                const g = feelGroups[selectedGroup];
+                chips.push(`<span style="background:${g.color}; color:white; padding:0.3rem 0.9rem; border-radius:50px; font-size:0.9rem; font-weight:700;">${g.emoji} ${g.core}</span>`);
+            }
+            selectedSubs.forEach(key => {
+                const [gi, si] = key.split(':').map(Number);
+                const g = feelGroups[gi];
+                chips.push(`<span style="background:${g.color}99; color:white; padding:0.3rem 0.9rem; border-radius:50px; font-size:0.88rem; font-weight:600;">${g.subs[si]}</span>`);
+            });
+            document.getElementById('selectedChips').innerHTML = chips.join('');
+            const g = feelGroups[selectedGroup !== null ? selectedGroup : +[...selectedSubs][0].split(':')[0]];
+            document.getElementById('feelPromptText').textContent = g.prompt;
+        }
+
+        function resetWheel() {
+            selectedGroup = null;
+            selectedSubs.clear();
+            drawFeel();
+            document.getElementById('subChipsContainer').innerHTML = '';
+            document.getElementById('selectedDisplay').style.display = 'none';
+        }
+
+        // ---- Init ----
+        window.addEventListener('load', () => {
+            drawFeel();
+            drawWheel(currentAngle);
+            renderChips();
+        });
+    </script>
+</body>
+</html>
